@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearl Vyas – Digital Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0e;
+    --bg2: #080f15;
+    --panel: #0b141c;
+    --border: #1a2e3d;
+    --amber: #e8a020;
+    --amber-dim: #a06810;
+    --amber-glow: rgba(232, 160, 32, 0.15);
+    --cyan: #1ad4c8;
+    --cyan-dim: #0d7a74;
+    --text: #c8d8e0;
+    --text-dim: #5a7a8a;
+    --text-bright: #eef4f8;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Rajdhani', sans-serif;
+    --display: 'Orbitron', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── PCB GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,46,61,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,46,61,0.35) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCAN LINE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.07) 2px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(5,10,14,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0.8rem 0;
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-circuit {
+    position: absolute;
+    right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    opacity: 0.06;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow::before { content: '> '; color: var(--amber); }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--text-bright);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-name .accent { color: var(--amber); }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    background: rgba(11,20,28,0.8);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--amber-dim); color: var(--amber); }
+
+  .hero-cta {
+    display: flex; gap: 1rem;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.75rem 2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: #050a0e;
+    border: 2px solid var(--amber);
+  }
+  .btn-primary:hover { background: transparent; color: var(--amber); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; position: relative; z-index: 1; }
+
+  .section-header { margin-bottom: 3rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-label::before { content: '// '; color: var(--text-dim); }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.04em;
+  }
+  .section-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--amber), transparent);
+    margin-top: 1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .skill-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--amber), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover { border-color: var(--amber-dim); transform: translateY(-3px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .skill-card-title {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.65rem;
+    background: rgba(232,160,32,0.08);
+    border: 1px solid rgba(232,160,32,0.2);
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at bottom right, var(--amber-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: var(--amber-dim); box-shadow: 0 0 30px rgba(232,160,32,0.08); }
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+  .project-title {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+  .project-status {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 0.63rem;
+    padding: 0.2rem 0.55rem;
+    background: rgba(26,212,200,0.07);
+    border: 1px solid rgba(26,212,200,0.2);
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .project-outcome {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .project-outcome::before { content: '✓ '; color: var(--amber); }
+
+  /* ── TIMELINE (Experience + Workshops) ── */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 6px; bottom: 6px; width: 1px;
+    background: linear-gradient(to bottom, var(--amber), var(--cyan), transparent);
+  }
+
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 6px;
+    width: 14px; height: 14px;
+    border: 2px solid var(--amber);
+    background: var(--bg);
+    transform: rotate(45deg);
+  }
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-title {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-sub {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  .timeline-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+  }
+  .timeline-body ul { list-style: none; padding: 0; }
+  .timeline-body li {
+    font-size: 0.88rem;
+    color: var(--text);
+    padding: 0.25rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .timeline-body li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--amber);
+  }
+
+  /* ── INTERESTS ── */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .interest-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .interest-item:hover { border-color: var(--amber-dim); background: rgba(232,160,32,0.04); }
+  .interest-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .interest-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── OBJECTIVE ── */
+  .objective-block {
+    background: var(--panel);
+    border: 1px solid var(--amber-dim);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .objective-block::before {
+    content: '"';
+    position: absolute;
+    top: -0.3rem; left: 1.5rem;
+    font-family: var(--display);
+    font-size: 8rem;
+    color: var(--amber);
+    opacity: 0.07;
+    line-height: 1;
+  }
+  .objective-text {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-bright);
+    line-height: 1.8;
+    max-width: 720px;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    position: relative; z-index: 1;
+  }
+  footer .container { display: flex; justify-content: space-between; align-items: center; }
+  .footer-name {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+  }
+  .footer-meta {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── BLINKING CURSOR ── */
+  .cursor::after {
+    content: '▋';
+    color: var(--amber);
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── EDUCATION BLOCK ── */
+  .edu-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    border-left: 3px solid var(--amber);
+  }
+  .edu-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .edu-school {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+  .edu-degree {
+    font-size: 0.9rem;
+    color: var(--amber);
+    font-family: var(--mono);
+    margin-bottom: 0.2rem;
+  }
+  .edu-detail {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .edu-badges { display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
+  .edu-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--cyan-dim);
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    text-decoration: none;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--amber-glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .contact-card:hover { border-color: var(--amber-dim); box-shadow: 0 0 24px rgba(232,160,32,0.1); transform: translateY(-3px); }
+  .contact-card:hover::before { opacity: 1; }
+  .contact-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .contact-info { position: relative; }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--amber);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .contact-value {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--text-bright);
+    letter-spacing: 0.03em;
+    word-break: break-all;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber-dim); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo"><span>.</span>PORTFOLIO</a>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="container">
+    <!-- Circuit SVG decoration -->
+    <svg class="hero-circuit" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="200" stroke="#e8a020" stroke-width="1"/>
+      <circle cx="250" cy="250" r="150" stroke="#1ad4c8" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <circle cx="250" cy="250" r="80" stroke="#e8a020" stroke-width="1"/>
+      <line x1="50" y1="250" x2="450" y2="250" stroke="#1ad4c8" stroke-width="0.5"/>
+      <line x1="250" y1="50" x2="250" y2="450" stroke="#1ad4c8" stroke-width="0.5"/>
+      <line x1="109" y1="109" x2="391" y2="391" stroke="#e8a020" stroke-width="0.5"/>
+      <line x1="391" y1="109" x2="109" y2="391" stroke="#e8a020" stroke-width="0.5"/>
+      <rect x="220" y="220" width="60" height="60" stroke="#e8a020" stroke-width="1" transform="rotate(45 250 250)"/>
+      <circle cx="250" cy="250" r="8" fill="#e8a020" opacity="0.8"/>
+      <circle cx="50" cy="250" r="5" fill="#1ad4c8" opacity="0.6"/>
+      <circle cx="450" cy="250" r="5" fill="#1ad4c8" opacity="0.6"/>
+      <circle cx="250" cy="50" r="5" fill="#1ad4c8" opacity="0.6"/>
+      <circle cx="250" cy="450" r="5" fill="#1ad4c8" opacity="0.6"/>
+      <circle cx="109" cy="109" r="5" fill="#e8a020" opacity="0.4"/>
+      <circle cx="391" cy="391" r="5" fill="#e8a020" opacity="0.4"/>
+      <circle cx="391" cy="109" r="5" fill="#e8a020" opacity="0.4"/>
+      <circle cx="109" cy="391" r="5" fill="#e8a020" opacity="0.4"/>
+    </svg>
+
+  
+    <h1 class="hero-name">PEARL<br><span class="accent">VYAS</span></h1>
+    <div class="hero-title">ECE ENGINEER · IOT · EMBEDDED SYSTEMS<span class="cursor"></span></div>
+    <p class="hero-desc">
+      Pre-final year Electronics & Communication student at PDEU, specializing in IoT. Passionate about building hardware-software systems that bridge the physical and digital worlds .
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Arduino</span>
+      <span class="tag">MATLAB</span>
+      <span class="tag">RF Communication</span>
+      <span class="tag">VLSI Design</span>
+      <span class="tag">Signal Processing</span>
+      <span class="tag">Embedded C</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic Background</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-block reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-school">Pandit Deendayal Energy University (PDEU)</div>
+        <div class="edu-degree">Bachelor of Technology — Electronics & Communication</div>
+        <div class="edu-detail">6TH SEMESTER · PRE-FINAL YEAR · GANDHINAGAR, GUJARAT</div>
+        <div class="edu-badges">
+          <span class="edu-badge">MINOR: IoT</span>
+      
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Technical Skills</div>
+      <h2 class="section-title">Capabilities</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">⌨️</div>
+        <div class="skill-card-title">PROGRAMMING</div>
+        <div class="skill-items">
+          <span class="skill-pill">MATLAB</span>
+          <span class="skill-pill">Embedded C</span>
+          <span class="skill-pill">Arduino IDE</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🔧</div>
+        <div class="skill-card-title">TOOLS & HARDWARE</div>
+        <div class="skill-items">
+          <span class="skill-pill">Arduino</span>
+          <span class="skill-pill">RF Modules</span>
+          <span class="skill-pill">IoT Dev Boards</span>
+          <span class="skill-pill">Gesture Sensors</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📡</div>
+        <div class="skill-card-title">DOMAINS</div>
+        <div class="skill-items">
+          <span class="skill-pill">Internet of Things</span>
+          <span class="skill-pill">VLSI Design</span>
+          <span class="skill-pill">Embedded Systems</span>
+          <span class="skill-pill">Wireless Comms</span>
+          <span class="skill-pill">Signal Processing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Built Things</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">PROJECT_01</div>
+        <div class="project-title">Hand Gesture Controlled Car</div>
+        <div class="project-status">● COMPLETED</div>
+        <p class="project-desc">Designed a wireless robotic car that responds to hand gestures in real time. Gesture inputs are captured via sensors and transmitted to the vehicle controller, enabling intuitive, cable-free operation.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Arduino</span>
+          <span class="tech-tag">Gesture Sensors</span>
+          <span class="tech-tag">Wireless Comms</span>
+          <span class="tech-tag">IoT</span>
+        </div>
+        <div class="project-outcome">Successfully demonstrated real-time gesture-based vehicle control</div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">PROJECT_02</div>
+        <div class="project-title">RF Antenna Module</div>
+        <div class="project-status">● COMPLETED</div>
+        <p class="project-desc">Designed and built an RF antenna module for wireless signal transmission. The project involved assembling RF components and testing signal communication between electronic devices.</p>
+        <div class="project-tech">
+          <span class="tech-tag">RF Communication</span>
+          <span class="tech-tag">Embedded Systems</span>
+          <span class="tech-tag">Hardware Design</span>
+        </div>
+        <div class="project-outcome">Functional RF communication setup for reliable signal transmission</div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">PROJECT_03</div>
+        <div class="project-title">DTMF Signal Processing</div>
+        <div class="project-status">● COMPLETED</div>
+        <p class="project-desc">Implemented Dual Tone Multi Frequency (DTMF) detection using MATLAB. Leveraged digital signal processing techniques to accurately decode keypad tones from audio signals.</p>
+        <div class="project-tech">
+          <span class="tech-tag">MATLAB</span>
+          <span class="tech-tag">DSP</span>
+          <span class="tech-tag">Signal Analysis</span>
+        </div>
+        <div class="project-outcome">Successfully identified and decoded DTMF signals with high accuracy</div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">PROJECT_04</div>
+        <div class="project-title">Arduino Phone</div>
+        <div class="project-status" style="color:var(--amber);">◈ IN DEVELOPMENT</div>
+        <p class="project-desc">Developing a basic communication device using Arduino that functions similarly to a feature phone. Emphasizes hardware communication protocols and embedded system architecture.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Arduino</span>
+          <span class="tech-tag">Embedded Systems</span>
+          <span class="tech-tag">Comms Modules</span>
+        </div>
+        <div class="project-outcome" style="color:var(--amber-dim);">⟳ Currently under active development</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE + WORKSHOPS -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Experience & Training</div>
+      <h2 class="section-title">In the Field</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">INTERNSHIP · 1 MONTH</div>
+        <div class="timeline-title">Reva Automation</div>
+        <div class="timeline-sub">Electronics & Wireless Communication</div>
+        <div class="timeline-body">
+          <ul>
+            <li>Worked on developing an IoT-based posture correction device to monitor and detect incorrect body posture.</li>
+            <li>Integrated sensors with an embedded system (Arduino) to track posture and provide feedback to the user.</li>
+            <li>Gained hands-on experience in IoT hardware development, sensor integration, and real-time monitoring systems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:var(--cyan)"></div>
+        <div class="timeline-date">WORKSHOP · 10 DAYS</div>
+        <div class="timeline-title">VLSI Design — RTL to GDS</div>
+        <div class="timeline-sub">Chip Design Flow</div>
+        <div class="timeline-body">
+          <ul>
+            <li>RTL design and digital circuit fundamentals</li>
+            <li>Physical design flow and GDSII layout generation</li>
+            <li>End-to-end VLSI design flow from RTL to tape-out</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color:var(--cyan)"></div>
+        <div class="timeline-date">WORKSHOP</div>
+        <div class="timeline-title">Digital Twin Technology</div>
+        <div class="timeline-sub">Instructor: Dr. Chandan Jha</div>
+        <div class="timeline-body">
+          <ul>
+            <li>Fundamentals of Digital Twin technology and virtual system modeling</li>
+            <li>Applications in Industry 4.0 and smart systems</li>
+            <li>Integration with IoT platforms and real-time data analytics</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">What drives me</div>
+      <h2 class="section-title">Areas of Interest</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="interests-grid">
+      <div class="interest-item reveal"><div class="interest-icon">🌐</div><div class="interest-label">INTERNET OF THINGS</div></div>
+      <div class="interest-item reveal"><div class="interest-icon">🖥️</div><div class="interest-label">EMBEDDED SYSTEMS</div></div>
+      <div class="interest-item reveal"><div class="interest-icon">⚡</div><div class="interest-label">VLSI DESIGN</div></div>
+      <div class="interest-item reveal"><div class="interest-icon">📡</div><div class="interest-label">WIRELESS COMMS</div></div>
+      <div class="interest-item reveal"><div class="interest-icon">🔩</div><div class="interest-label">HARDWARE PROTOTYPING</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OBJECTIVE -->
+<section id="objective">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Goals</div>
+      <h2 class="section-title">Career Objectives</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="objective-block reveal">
+      <p class="objective-text">
+        To build a career in embedded systems, IoT development, or VLSI design — where I can apply my technical knowledge to create innovative electronic solutions and continuously expand my engineering skills through real-world challenges.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="mailto:pearlrvyas@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">pearlrvyas@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-card reveal" href="https://www.linkedin.com/in/pearl-vyas-337798371" target="_blank" rel="noopener">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-info">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/pearl-vyas-337798371</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-name">PEARL VYAS</div>
+    <div class="footer-meta">PDEU · 6TH SEM · ECE + IoT MINOR</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentElement.children).indexOf(entry.target)));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = null;
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 200;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(link => {
+    if (current && link.getAttribute('href') === '#' + current) {
+      link.style.color = 'var(--amber)';
+    } else {
+      link.style.color = '';
+    }
+  });
+});
+</script>
+</body>
+</html>
